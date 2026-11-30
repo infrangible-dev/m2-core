@@ -31,8 +31,10 @@ define([
             });
         },
         _ajaxRequest: function (data) {
+            // POST, so that entered settings like passwords do not end up in the URL and the logs of web servers
             $.ajax({
                 url: this.options.ajaxUrl,
+                type: 'POST',
                 dataType: 'json',
                 data: data,
                 showLoader: true,

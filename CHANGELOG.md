@@ -1,5 +1,13 @@
 # Changelog
 
+## 5.0.8
+
+### Fixed
+
+- The button of `Block\Adminhtml\System\Config\Form\AjaxButton` sends its request with POST instead of GET, so that
+  the entered settings it sends, for example the password of an SMTP server for a test email, no longer end up in the
+  URL and in the logs of web servers.
+
 ## 5.0.7
 
 ### Changed
