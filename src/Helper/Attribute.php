@@ -701,7 +701,8 @@ class Attribute
      * @param int $storeId
      * @param mixed $attributeValue
      *
-     * @return mixed the label, a list of labels for multiselect attributes, or null if there is no such option
+     * @return mixed the label, a list of labels for multiselect attributes in the order of the options, or null if
+     *     there is no such option
      * @throws LocalizedException
      */
     private function getOptionLabel(
@@ -728,17 +729,31 @@ class Attribute
             $entityTypeCode === Product::ENTITY || $entityTypeCode === Category::ENTITY ? $storeId : 0
         );
 
+        // the value of multiselect attributes is the list of the selected options, separated by commas
+        $optionValues = $attribute->getData('frontend_input') === 'multiselect' ? array_map(
+            'trim',
+            explode(',', $this->variables->stringValueOrDefault($attributeValue))
+        ) : null;
+
+        $labels = [];
+
         foreach ($source->getAllOptions() as $option) {
-            if (is_array($option) && array_key_exists('label', $option) && array_key_exists('value', $option) &&
-                strcasecmp(
-                    $this->variables->stringValueOrDefault($option[ 'value' ]),
-                    $this->variables->stringValueOrDefault($attributeValue)
-                ) === 0) {
-                return $option[ 'label' ];
+            if (! is_array($option) || ! array_key_exists('label', $option) || ! array_key_exists('value', $option)) {
+                continue;
+            }
+
+            $optionValue = $this->variables->stringValueOrDefault($option[ 'value' ]);
+
+            if ($optionValues === null) {
+                if (strcasecmp($optionValue, $this->variables->stringValueOrDefault($attributeValue)) === 0) {
+                    return $option[ 'label' ];
+                }
+            } elseif ($optionValue !== '' && in_array($optionValue, $optionValues, true)) {
+                $labels[] = $option[ 'label' ];
             }
         }
 
-        return null;
+        return $optionValues === null ? null : $labels;
     }
 
     /**

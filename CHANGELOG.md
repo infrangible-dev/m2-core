@@ -1,5 +1,13 @@
 # Changelog
 
+## 5.0.9
+
+### Fixed
+
+- `Helper\Attribute` returns the labels of multiselect attributes with a source model (Magento's default for
+  multiselect attributes) instead of `null`, for example in `getProductAttributeValue()`: the value of the selected
+  options was compared as a whole with each option. The labels are in the order of the options.
+
 ## 5.0.8
 
 ### Fixed
