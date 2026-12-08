@@ -1,5 +1,13 @@
 # Changelog
 
+## 5.0.10
+
+### Fixed
+
+- `Helper\Export::getCurrentAttributeValues()` loads the values of the given store also with a given product or
+  category collection. Before, such a collection loaded the values of its current store, the default store view, so
+  imports compared admin values with the values of the store view and saved unchanged values again.
+
 ## 5.0.9
 
 ### Fixed

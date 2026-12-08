@@ -15,6 +15,7 @@ use FeWeDev\Base\Arrays;
 use FeWeDev\Base\Variables;
 use InvalidArgumentException;
 use Magento\Bundle\Model\Product\Price;
+use Magento\Catalog\Model\ResourceModel\Collection\AbstractCollection as CatalogCollection;
 use Magento\Catalog\Model\Product\Attribute\Source\Status;
 use Magento\Catalog\Model\Product\Visibility;
 use Magento\CatalogInventory\Model\Configuration;
@@ -1681,6 +1682,8 @@ class Export
     /**
      * Loads the values of the attributes of the entities in the store, in chunks of 25 attributes.
      *
+     * A given product or category collection is used with the store as well.
+     *
      * @param AdapterInterface $dbAdapter
      * @param string $entityTypeCode product, category, customer or customer address
      * @param int $storeId
@@ -1737,6 +1740,10 @@ class Export
                     )
                 );
             }
+        } elseif ($collection instanceof CatalogCollection) {
+            // a given collection loads the values of the store, too, instead of those of its current store
+            $collection = clone $collection;
+            $collection->setStoreId($storeId);
         }
 
         foreach ($attributeCodeChunks as $attributeChunk) {
