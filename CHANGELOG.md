@@ -1,5 +1,13 @@
 # Changelog
 
+## 5.0.12
+
+### Fixed
+
+- `Helper\Customer::loadCustomerGroup()` loads the customer group with the resource of customer groups. Before, it
+  used the resource of customers and loaded the customer with the ID of the group, so the group had no code, for
+  example in the customer group column of grids of Infrangible Backend Widget, which stayed empty.
+
 ## 5.0.11
 
 ### Fixed

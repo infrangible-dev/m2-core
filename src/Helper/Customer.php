@@ -134,7 +134,7 @@ class Customer
     {
         $group = $this->newCustomerGroup();
 
-        $this->customerResourceFactory->create()->load(
+        $this->customerGroupResourceFactory->create()->load(
             $group,
             $customerGroupId
         );
