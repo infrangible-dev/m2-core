@@ -85,7 +85,7 @@ class CsvTest extends TestCase
                 [['sku' => 'A-1', 'name' => 'First'], ['sku' => 'B-2', 'name' => 'Second']]
             ],
             'byte order mark' => [
-                "\xEF\xBB\xBFsku,name\nA-1,First\n",
+                "\xEF\xBB\xBF" . "sku,name\nA-1,First\n",
                 [['sku' => 'A-1', 'name' => 'First']]
             ],
             'blank lines'     => [
@@ -155,7 +155,7 @@ class CsvTest extends TestCase
 
         $this->assertSame(
             [['sku' => 'A-1', 'description' => $description, 'name' => 'First']],
-            $this->createCsv()->readFile($this->writeFile("sku,description,name\nA-1,{$description},First\n"))
+            $this->createCsv()->readFile($this->writeFile("sku,description,name\nA-1,$description,First\n"))
         );
     }
 
