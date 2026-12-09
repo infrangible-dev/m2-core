@@ -143,6 +143,23 @@ class CsvTest extends TestCase
     }
 
     /**
+     * Lines longer than 4096 characters are read as one row.
+     *
+     * @return void
+     * @throws Exception
+     * @throws FileSystemException
+     */
+    public function testReadFileWithLongLine(): void
+    {
+        $description = str_repeat('a', 5000);
+
+        $this->assertSame(
+            [['sku' => 'A-1', 'description' => $description, 'name' => 'First']],
+            $this->createCsv()->readFile($this->writeFile("sku,description,name\nA-1,{$description},First\n"))
+        );
+    }
+
+    /**
      * Without header, the rows are returned as lists.
      *
      * @return void

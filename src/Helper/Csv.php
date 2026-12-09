@@ -86,7 +86,7 @@ class Csv
         $this->logging->debug('Convert CSV to array');
 
         /** @noinspection PhpAssignmentInConditionInspection */
-        while (is_array($row = $this->file->fileGetCsv($handle, 4096, $delimiter))) {
+        while (is_array($row = $this->file->fileGetCsv($handle, 0, $delimiter))) {
             // empty lines are returned as an array with a single null value
             if ($row === [null]) {
                 continue;

@@ -1,5 +1,12 @@
 # Changelog
 
+## 5.0.11
+
+### Fixed
+
+- `Helper\Csv::readFile()` reads lines of any length. Before, lines longer than 4096 characters were split into
+  several rows, for example rows with long descriptions.
+
 ## 5.0.10
 
 ### Fixed
