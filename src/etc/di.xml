@@ -16,5 +16,11 @@
             </argument>
         </arguments>
     </type>
+    <!-- the helper is also used by observers that run while the stores are loaded -->
+    <type name="Infrangible\Core\Helper\MediaImage">
+        <arguments>
+            <argument name="storeHelper" xsi:type="object">Infrangible\Core\Helper\Stores\Proxy</argument>
+        </arguments>
+    </type>
     <preference for="Infrangible\Core\Model\Config\EncryptorInterface" type="Infrangible\Core\Model\Config\Encryptor" />
 </config>

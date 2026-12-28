@@ -93,12 +93,20 @@ Both methods return an object of the given class and throw a `RuntimeException` 
 |--------------------------------------------------|--------------------------------------------------------------------------|
 | `Controller\Adminhtml\Json`                      | admin controller that answers Ajax requests with a JSON object           |
 | `Controller\Adminhtml\Ajax`                      | `Json` with the response values `success` and `message`                  |
+| `Controller\Adminhtml\ImageUpload`               | `Json` that saves the image of an image uploader in a form               |
 | `Console\Command\Command`, `Console\Command\Script` | console command whose work is done by a script class in an area of Magento |
 | `Block\Adminhtml\System\Config\Form\AjaxButton`  | button in the configuration that calls an admin controller with Ajax      |
 
 Admin controllers based on `Json` or `Ajax` are admin actions (`Magento\Backend\App\Action`): they get a
 `Magento\Backend\App\Action\Context`, the user has to be logged in, and access is checked with the ACL resource in the
 constant `ADMIN_RESOURCE`, which each controller should set.
+
+### Images of forms
+
+`Controller\Adminhtml\ImageUpload` saves an uploaded image with `Model\ImageUploader` in the directory of the media
+directory that `getDirectory()` returns. JPG, PNG and GIF images are allowed. `Helper\MediaImage` converts the image:
+`encode()` returns the JSON for the database, without the address, and `decode()` returns the list for the image uploader
+of the form with the current address. `isSame()` compares two values of the database.
 
 ### Source models
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## 5.0.13
+
+### Added
+
+- `Controller\Adminhtml\ImageUpload` is a base class of admin controllers for the image uploader of a form,
+  `Model\ImageUploader` saves the images in the media directory, and `Helper\MediaImage` converts them between the
+  database and the form. The address is not stored, so the images are independent of the domain of the shop.
+
 ## 5.0.12
 
 ### Fixed
