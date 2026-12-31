@@ -1,5 +1,12 @@
 # Changelog
 
+## 5.0.14
+
+### Added
+
+- `Model\ValueMatcher` compares the values of an entity with the value of a condition, with the operators of the rules
+  of Magento. It supports several values of multiselect attributes and compares numbers regardless of their decimals.
+
 ## 5.0.13
 
 ### Added

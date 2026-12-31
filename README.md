@@ -108,6 +108,11 @@ directory that `getDirectory()` returns. JPG, PNG and GIF images are allowed. `H
 `encode()` returns the JSON for the database, without the address, and `decode()` returns the list for the image uploader
 of the form with the current address. `isSame()` compares two values of the database.
 
+### Comparing values
+
+`Model\ValueMatcher` compares the values of an entity with the value of a condition, with the operators of the rules of
+Magento, for example `matches(['31.5'], '>', '31', false)`. It is meant for conditions in own tables.
+
 ### Source models
 
 `Infrangible\Core\Model\Config\Source` contains source models for configuration fields: attributes of products,
