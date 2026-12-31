@@ -6,6 +6,8 @@
 
 - `Model\ValueMatcher` compares the values of an entity with the value of a condition, with the operators of the rules
   of Magento. It supports several values of multiselect attributes and compares numbers regardless of their decimals.
+- `Model\TextTemplate` builds a text from a template with placeholders like `{{name}}` and optional sections in square
+  brackets.
 
 ## 5.0.13
 
