@@ -42,7 +42,9 @@ class TextTemplate
      * Returns the text.
      *
      * @param string $template
-     * @param array<string, string> $values the values by code
+     * @param array $values the values by code
+     *
+     * @phpstan-param array<string, string> $values
      *
      * @return string
      */
@@ -57,9 +59,11 @@ class TextTemplate
      * Renders the template from the position to the end of the section.
      *
      * @param string $template
-     * @param array<string, string> $values
+     * @param array $values
      * @param int $position the position after the opening bracket of the section, 0 for the whole template
      * @param bool $isNested whether the section is in square brackets and ends at the closing bracket
+     *
+     * @phpstan-param array<string, string> $values
      *
      * @return array{0: string, 1: bool, 2: int} the text, whether all placeholders of the section have a value, and the
      *     position after the section
