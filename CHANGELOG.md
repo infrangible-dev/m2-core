@@ -8,6 +8,7 @@
   of Magento. It supports several values of multiselect attributes and compares numbers regardless of their decimals.
 - `Model\TextTemplate` builds a text from a template with placeholders like `{{name}}` and optional sections in square
   brackets.
+- `Model\Config\Source\Agreement` lists the agreements of the checkout for a setting.
 
 ## 5.0.13
 
