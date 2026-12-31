@@ -113,6 +113,11 @@ of the form with the current address. `isSame()` compares two values of the data
 `Model\ValueMatcher` compares the values of an entity with the value of a condition, with the operators of the rules of
 Magento, for example `matches(['31.5'], '>', '31', false)`. It is meant for conditions in own tables.
 
+### Texts from templates
+
+`Model\TextTemplate` builds a text from a template and values by code: `{{name}}[, {{width}} cm]`. The text in square
+brackets is left out if one of its placeholders has no value. `getCodes()` returns the placeholders of a template.
+
 ### Source models
 
 `Infrangible\Core\Model\Config\Source` contains source models for configuration fields: attributes of products,
