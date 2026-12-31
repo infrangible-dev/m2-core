@@ -2,7 +2,7 @@
     "name": "infrangible/m2-core",
     "description": "Shared groundwork that most Infrangible modules are built on, plus command-line tools to encrypt, decrypt, export and import configuration values.",
     "type": "magento2-module",
-    "version": "5.0.13",
+    "version": "5.0.14",
     "license": "MIT",
     "keywords": [
         "Magento",
@@ -25,6 +25,7 @@
         "ext-ctype": "*",
         "ext-intl": "*",
         "ext-json": "*",
+        "ext-mbstring": "*",
         "ext-simplexml": "*",
         "fewedev/base": "~2.4.1",
         "fewedev/xml": "~2.0.2",
